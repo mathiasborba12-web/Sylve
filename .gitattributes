@@ -1,0 +1,7 @@
+* text=auto
+*.sylve binary
+*.bytes binary
+*.fbx binary
+*.pt binary
+*.ico binary
+*.cmd text eol=crlf

@@ -1,0 +1,20 @@
+{
+  "nom": "Chute express",
+  "etape": 0,
+  "decisions": 40537664,
+  "maj": 4949,
+  "graine": 267665304,
+  "regles": 2,
+  "poids": {
+    "equilibre": 0.68,
+    "progression": 3.65,
+    "velocite": 1.49,
+    "face": 0.0,
+    "reussite": 6.0,
+    "chute": 7.03,
+    "glissement": 0.44,
+    "effort": 0.12,
+    "temps": 1.54
+  },
+  "variation": 0.0
+}

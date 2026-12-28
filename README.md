@@ -1,0 +1,67 @@
+# Sylve · Apprendre à atteindre une balle
+
+Pour lancer la simulation et entraîner ton propre modèle sous Windows x64, ouvre **Releases** puis choisis **`Sylve-NSI-1.0-Windows-x64.exe`**. Ce seul fichier comprend l’application et ses dépendances. Les archives de code source sont destinées au développement.
+
+**358,25 Mo à télécharger** (358 247 936 octets) · **962,68 Mo de fichiers installés** (962 680 367 octets) · **0 octet de dépendances supplémentaires**. Prévois environ 1,5 Go disponibles pour conserver aussi le téléchargement, puis une marge pour les entraînements. L’espace occupé sur le disque dépend du système de fichiers.
+
+| Composant | Dans le téléchargement | Après extraction |
+|---|---:|---:|
+| Python et bibliothèques natives | 14,49 Mo | 40,27 Mo |
+| Autres paquets Python | 33,59 Mo | 104,99 Mo |
+| Qt et PySide6 | 18,25 Mo | 45,64 Mo |
+| PyTorch CPU | 91,30 Mo | 321,43 Mo |
+| Notices et versions | 0,16 Mo | 0,34 Mo |
+| Quatre apparences et aperçus associés | 15,55 Mo | 16,59 Mo |
+| Démonstrations et autres illustrations | 33,24 Mo | 33,43 Mo |
+| Simulation Unity et scène | 149,73 Mo | 399,05 Mo |
+| Lanceur, guide et modèle initial | 0,75 Mo | 0,94 Mo |
+| Installateur et index des archives | 1,18 Mo | Aucun fichier de plus |
+| **Total** | **358,25 Mo** | **962,68 Mo** |
+
+Les lignes sont arrondies. Le fichier `Contenu.json` de la version détaille les octets et les versions. `Inventaire.tsv` donne les chemins, tailles et empreintes des 5 975 fichiers extraits.
+
+## Installer et essayer
+
+1. Utilise un PC équipé de Windows x64 récent, avec .NET Framework 4.8 et un pilote graphique Direct3D 11 pour les vues 3D. Le paquet a été testé sur une machine Windows, avec un dossier utilisateur contenant des espaces et des accents. Aucune version macOS, Linux, mobile ou ARM native n’est fournie.
+2. Télécharge l’unique exécutable de la version. Vérifie sa provenance et sa taille. Le paquet de ce projet scolaire est sans signature de code. Si une protection refuse l’installation, conserve cette protection. Vérifie le fichier avec l’auteur ou l’enseignant.
+3. Double-clique sur le fichier puis sélectionne **Installer Sylve**. Choisis ensuite **Ouvrir Sylve** ou le raccourci **Sylve NSI** sur le Bureau. Le logiciel s’installe pour le compte courant. Les résultats restent dans le sous-dossier `Donnees`, séparé de chaque version.
+4. Dans **Observation**, choisis **Parcours 32**, puis **Ouvrir la scène**. Observe le premier essai, ferme avec **F10**, passe de **Cibles variées** à **Déplacement libre** dans **Exercice**, puis rouvre la scène. Les deux essais utilisent le même réseau et le même départ. Regarde ce qui change après la chute.
+5. Pour entraîner ton réseau, ouvre **Entraînement → De zéro**, sélectionne l’objectif, nomme ton expérience et clique sur **Lancer l’entraînement**. Garde une vitesse avec rendu pour voir les agents. Choisis **Turbo** pour supprimer l’affichage 3D et suivre les courbes. Arrête depuis le lanceur et attends la fin de la sauvegarde.
+
+[Guide et raccourcis](GUIDE.md) · [Crédits des apparences 3D](Documentation/Visages.md) · [Composants et licences](Distribution/Notices/NOTICE.md) · [Construire le programme](Distribution/README.md)
+
+## Tester le barème en une minute
+
+Dans **Entraînement → De zéro → Déplacement libre**, vérifie le profil **Libre · Au plus vite**. Lis les points pour un trajet de 3 m, puis règle **Temps (pt/s)** sur **0,40**. Inutile de lancer un entraînement.
+
+| Coût du temps | Arrivée en 3 s | Arrivée en 6 s |
+|---|---:|---:|
+| 0,10 pt/s | 15,70 pt | 14,40 pt |
+| 0,40 pt/s | 14,80 pt | 12,60 pt |
+
+Le tarif augmente de 0,30 point par seconde. En six secondes, cela représente 1,80 point de moins. Rétablis **0,10**. Cet aperçu ne modifie aucun réseau enregistré.
+
+Dans **Observation**, choisis **Parcours 32**. Vérifie **Cibles variées**, **Aucune variation**, **16 agents**, **F4**, **× 0,25** et **Parcours commun n° 32**. Ouvre la scène et relève le résultat du premier essai de l’arène 16. Ferme avec **F10** et change uniquement **Exercice → Déplacement libre**. Rouvre la scène sans recliquer sur le raccourci Parcours 32, qui rétablirait Cibles variées.
+
+Avec les deux règles, le modèle et la position de départ restent identiques. Les récompenses et les conditions de fin changent ensemble. Le bassin doit s’approcher à 38 cm de la cible. En libre, le contact avec le sol est permis. Refais ensuite le test sur le parcours commun n° 8, dans l’arène 8.
+
+## Vérifier le fichier avant de l’ouvrir
+
+Dans PowerShell, depuis le répertoire où tu as enregistré le fichier, calcule l’empreinte.
+
+```powershell
+Get-FileHash -LiteralPath ".\Sylve-NSI-1.0-Windows-x64.exe" -Algorithm SHA256
+```
+
+Elle doit correspondre à l’empreinte du fichier de version, ici `8d92796bd7d9a46b10e42aa8f1967e500af4480e8b62b682be7ea29c96ffd55d`. Une concordance permet de vérifier que le fichier correspond à cette copie. L’empreinte ne remplace pas la vérification de la provenance.
+
+## Ce que contient le projet
+
+Le lecteur Unity 6000.3.31f1 simule un corps articulé. Le lanceur est écrit en Python avec PySide6. Un même réseau apprend à partir des tentatives de plusieurs agents. PyTorch CPU réalise le calcul, ML-Agents échange les observations et les actions localement. Passer d’une apparence à l’autre ne change aucun résultat appris.
+
+La version prête à exécuter contient Python 3.10.12 et 24 paquets dont PyTorch 2.8.0+cpu, ML-Agents Environments 1.1.0, NumPy 1.23.5 et PySide6 Essentials 6.8.3. Aucun téléchargement de Unity Hub, Blender, Python ou pilote CUDA n’est prévu pour jouer les exemples ou lancer l’entraînement sur un PC compatible. La compilation des sources est une démarche distincte.
+
+
+## Bibliothèques et sources séparées
+
+Les fichiers de la version comprennent aussi les archives sources de Qt Base, Qt SVG et Qt for Python 6.8.3, avec Shiboken. Ces archives sont facultatives pour utiliser Sylve. Les bibliothèques Qt sont dynamiques et remplaçables. Consulte les [notices et liens des sources](Distribution/Notices/NOTICE.md), les [licences Qt](Distribution/Notices/Qt) et les [crédits des apparences](Documentation/Visages.md). Chaque composant conserve ses conditions de redistribution.

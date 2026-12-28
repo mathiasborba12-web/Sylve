@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baef43f73dbdef644b45308cbed39273, type: 3}
+  m_Name: Palette
+  m_EditorClassIdentifier: Assembly-CSharp::Sylve.RessourcesSylve
+  modele: {fileID: 919132149155446097, guid: bc7497586f40fdd4088f7e3ff821ffff, type: 3}
+  plateforme: {fileID: 5826609231050277641, guid: 1dd19164e079a6544af49db77cf40ed9, type: 3}
+  cible: {fileID: 185678015293038026, guid: 1c5c45959a889f34eb4d165b7a2bf2d5, type: 3}
+  sol: {fileID: 2100000, guid: 934c300444af301458df19c1b4037e21, type: 2}
+  prairie: {fileID: 2100000, guid: a737f7854d0cdab40adfd4579795820d, type: 2}
+  roche: {fileID: 2100000, guid: ba16ec5f05f8cbf44a9864598cbed3f5, type: 2}
+  ecorce: {fileID: 2100000, guid: 0e4f9562ef628ef4d8051b227645b917, type: 2}
+  flore: {fileID: 2100000, guid: 4892b6c6d21bec649b86cd3143cc2487, type: 2}
+  feuilles: {fileID: 2100000, guid: 46b03cdb99e76e2478b9731aac12cfd4, type: 2}
+  ivoire: {fileID: 2100000, guid: e2aaa52c5f0308748b653e9de6f2c7c6, type: 2}
+  sapin: {fileID: 2100000, guid: 97229dbc66fe4a548998954d14fc4ab5, type: 2}
+  laiton: {fileID: 2100000, guid: 2178c9bdd4389fc4caa4df26439e5cb7, type: 2}
+  orbe: {fileID: 2100000, guid: 9d72a6708a68eee4f99c70a8cdea279b, type: 2}
+  halo: {fileID: 2100000, guid: 0ee84631eeb53ad4192117e55d448017, type: 2}
+  ombre: {fileID: 2100000, guid: 4f4c80c7bd81d6343bc4108ebddf02a5, type: 2}
+  ciel: {fileID: 2100000, guid: 09c97eb4bc21da44191d9aa31ab1fc1d, type: 2}
+  peau: {fileID: 2100000, guid: a44b3203aaf0e1e4999f5aafbb0e67da, type: 2}
+  couronne: {fileID: 2100000, guid: 671d73a2d9d145a4c9a1a0d71788f12a, type: 2}
+  tache: {fileID: 4300000, guid: 203b1461312859d4ba5f34c20c380f39, type: 2}

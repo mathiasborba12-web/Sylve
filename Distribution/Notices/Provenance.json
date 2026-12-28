@@ -1,0 +1,9 @@
+{
+  "Qt/LGPL-3.0-only.txt": "https://raw.githubusercontent.com/qt/qtbase/v6.8.3/LICENSES/LGPL-3.0-only.txt",
+  "Qt/GPL-3.0-only.txt": "https://raw.githubusercontent.com/qt/qtbase/v6.8.3/LICENSES/GPL-3.0-only.txt",
+  "Protobuf/LICENSE": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v3.20.3/LICENSE",
+  "ML-Agents/LICENSE": "https://raw.githubusercontent.com/Unity-Technologies/ml-agents/release_22/LICENSE.md",
+  "ML-Agents/ThirdPartyNotices.md": "https://raw.githubusercontent.com/Unity-Technologies/ml-agents/release_22/Third Party Notices.md",
+  "Qt/Qt-notices.txt": "https://raw.githubusercontent.com/qt/qtbase/v6.8.3/LICENSES/Qt-GPL-exception-1.0.txt",
+  "Mono/LICENSE": "https://raw.githubusercontent.com/Unity-Technologies/mono/unity-main/LICENSE"
+}

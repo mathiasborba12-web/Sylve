@@ -1,0 +1,19 @@
+{
+  "nom": "Après la chute · essai figé",
+  "etape": 2,
+  "decisions": 17532288,
+  "maj": 2142,
+  "graine": 1507,
+  "regles": 3,
+  "poids": {
+    "equilibre": 1.0,
+    "progression": 4.0,
+    "velocite": 1.8,
+    "reussite": 4.0,
+    "chute": 1.6,
+    "glissement": 0.15,
+    "effort": 0.04,
+    "temps": 0.04
+  },
+  "parcoursFixe": 18
+}

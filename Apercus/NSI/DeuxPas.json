@@ -1,0 +1,20 @@
+{
+  "nom": "Deux pas · prise rare",
+  "etape": 1,
+  "decisions": 2155088,
+  "maj": 877,
+  "graine": 641983,
+  "avantPrise": 5,
+  "variation": 1.0,
+  "regles": 3,
+  "poids": {
+    "equilibre": 1.0,
+    "progression": 4.0,
+    "velocite": 1.8,
+    "reussite": 4.0,
+    "chute": 1.6,
+    "glissement": 0.15,
+    "effort": 0.04,
+    "temps": 0.04
+  }
+}

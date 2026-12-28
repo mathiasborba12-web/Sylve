@@ -1,0 +1,663 @@
+{
+  "segments": [
+    {
+      "nom": "Bassin",
+      "parent": "",
+      "p": {
+        "x": 0,
+        "y": 0.902,
+        "z": 0
+      },
+      "q": {
+        "x": 0,
+        "y": 0.919,
+        "z": -0.009
+      },
+      "masse": 9,
+      "rayon": 0.0,
+      "boite": {
+        "x": 0.309,
+        "y": 0.172,
+        "z": 0.201
+      },
+      "axes": []
+    },
+    {
+      "nom": "Lombaires",
+      "parent": "Bassin",
+      "p": {
+        "x": 0,
+        "y": 0.982,
+        "z": 0
+      },
+      "q": {
+        "x": 0,
+        "y": 1.128,
+        "z": -0.006
+      },
+      "masse": 4,
+      "rayon": 0.096,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -23,
+          "haut": 36,
+          "raideur": 320,
+          "frein": 34,
+          "limite": 124,
+          "repos": 0
+        },
+        {
+          "axe": 1,
+          "bas": -23,
+          "haut": 23,
+          "raideur": 165,
+          "frein": 22,
+          "limite": 72,
+          "repos": 0
+        },
+        {
+          "axe": 2,
+          "bas": -19,
+          "haut": 19,
+          "raideur": 265,
+          "frein": 30,
+          "limite": 98,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "Thorax",
+      "parent": "Lombaires",
+      "p": {
+        "x": 0,
+        "y": 1.128,
+        "z": -0.006
+      },
+      "q": {
+        "x": 0,
+        "y": 1.23,
+        "z": 0.003
+      },
+      "masse": 10.4,
+      "rayon": 0,
+      "boite": {
+        "x": 0.293,
+        "y": 0.228,
+        "z": 0.186
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -16,
+          "haut": 22,
+          "raideur": 250,
+          "frein": 27,
+          "limite": 105,
+          "repos": 0
+        },
+        {
+          "axe": 1,
+          "bas": -22,
+          "haut": 22,
+          "raideur": 152,
+          "frein": 20,
+          "limite": 68,
+          "repos": 0
+        },
+        {
+          "axe": 2,
+          "bas": -14,
+          "haut": 14,
+          "raideur": 205,
+          "frein": 23,
+          "limite": 82,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "Cou",
+      "parent": "Thorax",
+      "p": {
+        "x": 0,
+        "y": 1.337,
+        "z": 0
+      },
+      "q": {
+        "x": 0,
+        "y": 1.427,
+        "z": 0.006
+      },
+      "masse": 0.84,
+      "rayon": 0.054,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": []
+    },
+    {
+      "nom": "Tete",
+      "parent": "Cou",
+      "p": {
+        "x": 0,
+        "y": 1.427,
+        "z": 0.006
+      },
+      "q": {
+        "x": 0,
+        "y": 1.604,
+        "z": 0.003
+      },
+      "masse": 4.6,
+      "rayon": 0.118,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -27,
+          "haut": 34,
+          "raideur": 82,
+          "frein": 9,
+          "limite": 29,
+          "repos": 0
+        },
+        {
+          "axe": 1,
+          "bas": -48,
+          "haut": 48,
+          "raideur": 57,
+          "frein": 7,
+          "limite": 23,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "BrasG",
+      "parent": "Thorax",
+      "p": {
+        "x": 0.164,
+        "y": 1.288,
+        "z": 0.0
+      },
+      "q": {
+        "x": 0.257,
+        "y": 1.04,
+        "z": -0.006
+      },
+      "masse": 1.92,
+      "rayon": 0.057,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -118,
+          "haut": 51,
+          "raideur": 82,
+          "frein": 9,
+          "limite": 49,
+          "repos": 0
+        },
+        {
+          "axe": 1,
+          "bas": -61,
+          "haut": 61,
+          "raideur": 44,
+          "frein": 5,
+          "limite": 27,
+          "repos": 0
+        },
+        {
+          "axe": 2,
+          "bas": -28,
+          "haut": 105,
+          "raideur": 78,
+          "frein": 9,
+          "limite": 45,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "AvantBrasG",
+      "parent": "BrasG",
+      "p": {
+        "x": 0.257,
+        "y": 1.04,
+        "z": -0.006
+      },
+      "q": {
+        "x": 0.342,
+        "y": 0.846,
+        "z": 0.039
+      },
+      "masse": 1.18,
+      "rayon": 0.047,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -119,
+          "haut": 11,
+          "raideur": 45,
+          "frein": 5.4,
+          "limite": 29,
+          "repos": -11
+        }
+      ]
+    },
+    {
+      "nom": "MainG",
+      "parent": "AvantBrasG",
+      "p": {
+        "x": 0.342,
+        "y": 0.846,
+        "z": 0.039
+      },
+      "q": {
+        "x": 0.358,
+        "y": 0.688,
+        "z": 0.073
+      },
+      "masse": 0.46,
+      "rayon": 0.042,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -38,
+          "haut": 44,
+          "raideur": 14,
+          "frein": 1.4,
+          "limite": 6,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "CuisseG",
+      "parent": "Bassin",
+      "p": {
+        "x": 0.099,
+        "y": 0.888,
+        "z": 0.0
+      },
+      "q": {
+        "x": 0.114,
+        "y": 0.508,
+        "z": 0.024
+      },
+      "masse": 6.85,
+      "rayon": 0.082,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -100,
+          "haut": 32,
+          "raideur": 325,
+          "frein": 31,
+          "limite": 158,
+          "repos": -4
+        },
+        {
+          "axe": 1,
+          "bas": -32,
+          "haut": 32,
+          "raideur": 128,
+          "frein": 15,
+          "limite": 68,
+          "repos": 0
+        },
+        {
+          "axe": 2,
+          "bas": -19,
+          "haut": 44,
+          "raideur": 252,
+          "frein": 28,
+          "limite": 119,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "TibiaG",
+      "parent": "CuisseG",
+      "p": {
+        "x": 0.114,
+        "y": 0.508,
+        "z": 0.024
+      },
+      "q": {
+        "x": 0.126,
+        "y": 0.115,
+        "z": -0.007
+      },
+      "masse": 3.04,
+      "rayon": 0.061,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -5,
+          "haut": 119,
+          "raideur": 284,
+          "frein": 24,
+          "limite": 142,
+          "repos": 8
+        }
+      ]
+    },
+    {
+      "nom": "PiedG",
+      "parent": "TibiaG",
+      "p": {
+        "x": 0.126,
+        "y": 0.115,
+        "z": -0.007
+      },
+      "q": {
+        "x": 0.127,
+        "y": 0.046,
+        "z": 0.054
+      },
+      "masse": 1.25,
+      "rayon": 0,
+      "boite": {
+        "x": 0.146,
+        "y": 0.092,
+        "z": 0.288
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -26,
+          "haut": 40,
+          "raideur": 208,
+          "frein": 19,
+          "limite": 92,
+          "repos": -2
+        },
+        {
+          "axe": 2,
+          "bas": -21,
+          "haut": 21,
+          "raideur": 153,
+          "frein": 13,
+          "limite": 61,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "BrasD",
+      "parent": "Thorax",
+      "p": {
+        "x": -0.164,
+        "y": 1.288,
+        "z": 0.0
+      },
+      "q": {
+        "x": -0.257,
+        "y": 1.04,
+        "z": -0.006
+      },
+      "masse": 1.92,
+      "rayon": 0.057,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -118,
+          "haut": 51,
+          "raideur": 82,
+          "frein": 9,
+          "limite": 49,
+          "repos": 0
+        },
+        {
+          "axe": 1,
+          "bas": -61,
+          "haut": 61,
+          "raideur": 44,
+          "frein": 5,
+          "limite": 27,
+          "repos": 0
+        },
+        {
+          "axe": 2,
+          "bas": -105,
+          "haut": 28,
+          "raideur": 78,
+          "frein": 9,
+          "limite": 45,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "AvantBrasD",
+      "parent": "BrasD",
+      "p": {
+        "x": -0.257,
+        "y": 1.04,
+        "z": -0.006
+      },
+      "q": {
+        "x": -0.342,
+        "y": 0.846,
+        "z": 0.039
+      },
+      "masse": 1.18,
+      "rayon": 0.047,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -119,
+          "haut": 11,
+          "raideur": 45,
+          "frein": 5.4,
+          "limite": 29,
+          "repos": -11
+        }
+      ]
+    },
+    {
+      "nom": "MainD",
+      "parent": "AvantBrasD",
+      "p": {
+        "x": -0.342,
+        "y": 0.846,
+        "z": 0.039
+      },
+      "q": {
+        "x": -0.358,
+        "y": 0.688,
+        "z": 0.073
+      },
+      "masse": 0.46,
+      "rayon": 0.042,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -38,
+          "haut": 44,
+          "raideur": 14,
+          "frein": 1.4,
+          "limite": 6,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "CuisseD",
+      "parent": "Bassin",
+      "p": {
+        "x": -0.099,
+        "y": 0.888,
+        "z": 0.0
+      },
+      "q": {
+        "x": -0.114,
+        "y": 0.508,
+        "z": 0.024
+      },
+      "masse": 6.85,
+      "rayon": 0.082,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -100,
+          "haut": 32,
+          "raideur": 325,
+          "frein": 31,
+          "limite": 158,
+          "repos": -4
+        },
+        {
+          "axe": 1,
+          "bas": -32,
+          "haut": 32,
+          "raideur": 128,
+          "frein": 15,
+          "limite": 68,
+          "repos": 0
+        },
+        {
+          "axe": 2,
+          "bas": -44,
+          "haut": 19,
+          "raideur": 252,
+          "frein": 28,
+          "limite": 119,
+          "repos": 0
+        }
+      ]
+    },
+    {
+      "nom": "TibiaD",
+      "parent": "CuisseD",
+      "p": {
+        "x": -0.114,
+        "y": 0.508,
+        "z": 0.024
+      },
+      "q": {
+        "x": -0.126,
+        "y": 0.115,
+        "z": -0.007
+      },
+      "masse": 3.04,
+      "rayon": 0.061,
+      "boite": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -5,
+          "haut": 119,
+          "raideur": 284,
+          "frein": 24,
+          "limite": 142,
+          "repos": 8
+        }
+      ]
+    },
+    {
+      "nom": "PiedD",
+      "parent": "TibiaD",
+      "p": {
+        "x": -0.126,
+        "y": 0.115,
+        "z": -0.007
+      },
+      "q": {
+        "x": -0.127,
+        "y": 0.046,
+        "z": 0.054
+      },
+      "masse": 1.25,
+      "rayon": 0,
+      "boite": {
+        "x": 0.146,
+        "y": 0.092,
+        "z": 0.288
+      },
+      "axes": [
+        {
+          "axe": 0,
+          "bas": -26,
+          "haut": 40,
+          "raideur": 208,
+          "frein": 19,
+          "limite": 92,
+          "repos": -2
+        },
+        {
+          "axe": 2,
+          "bas": -21,
+          "haut": 21,
+          "raideur": 153,
+          "frein": 13,
+          "limite": 61,
+          "repos": 0
+        }
+      ]
+    }
+  ]
+}
