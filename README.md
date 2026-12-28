@@ -1,6 +1,6 @@
 # [Télécharger Sylve pour Windows x64 · 358,25 Mo](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/Sylve-NSI-1.0-Windows-x64.exe)
 
-**962,68 Mo installés** · Prévois environ **1,5 Go libres** et de la place pour tes expériences. Le fichier contient le lanceur, la simulation Unity, huit exemples à rejouer et Python et ses dépendances, dont PyTorch CPU. Installateur non signé, à [vérifier avant ouverture](#verification).
+**962,68 Mo installés** · Prévois environ **1,5 Go libres** et de la place pour tes expériences. Le paquet réunit le lanceur, la simulation Unity, huit exemples à rejouer et un environnement Python avec PyTorch CPU. Installateur non signé, à [vérifier avant ouverture](#verification).
 
 [Version 1.0 et sources séparées de Qt](https://github.com/mathiasborba12-web/Sylve/releases/tag/v1.0.0) · [Guide de prise en main](GUIDE.md)
 
@@ -9,9 +9,9 @@ Dans Sylve, tu peux changer le coût du temps, comparer la marche et le déplace
 ## Installer et essayer
 
 1. Utilise un PC équipé de Windows x64 récent, avec .NET Framework 4.8 et un pilote graphique Direct3D 11 pour les vues 3D. Le paquet a été testé sur une machine Windows, avec un dossier utilisateur contenant des espaces et des accents. Aucune version macOS, Linux, mobile ou ARM native n’est fournie.
-2. Télécharge l’unique exécutable de la version. Vérifie sa provenance et sa taille. Le paquet de ce projet scolaire est sans signature de code. Si une protection refuse l’installation, conserve cette protection. Vérifie le fichier avec l’auteur ou l’enseignant.
+2. Télécharge uniquement **Sylve-NSI-1.0-Windows-x64.exe**. Les archives de code source sont réservées au développement. Vérifie la provenance et la taille de l’exécutable. Le paquet de ce projet scolaire est sans signature de code. Si une protection refuse l’installation, conserve cette protection. Vérifie le fichier avec l’auteur ou l’enseignant.
 3. Double-clique sur le fichier puis sélectionne **Installer Sylve**. Choisis ensuite **Ouvrir Sylve** ou le raccourci **Sylve NSI** sur le Bureau. Le logiciel s’installe pour le compte courant. Les résultats restent dans le sous-dossier `Donnees`, séparé de chaque version.
-4. Dans **Observation**, choisis **Parcours 32**, puis **Ouvrir la scène**. Observe le premier essai, ferme avec **F10**, passe de **Cibles variées** à **Déplacement libre** dans **Exercice**, puis rouvre la scène. Les deux essais utilisent le même réseau et le même départ. Regarde ce qui change après la chute.
+4. Pour revoir un essai, ouvre **Observation → Chute express → Ouvrir la scène**. Appuie sur **F10** pour revenir. La comparaison du parcours 32 est détaillée ci-dessous.
 5. Pour entraîner ton réseau, ouvre **Entraînement → De zéro**, sélectionne l’objectif, nomme ton expérience et clique sur **Lancer l’entraînement**. Garde une vitesse avec rendu pour voir les agents. Choisis **Turbo** pour supprimer l’affichage 3D et suivre les courbes. Arrête depuis le lanceur et attends la fin de la sauvegarde.
 
 [Guide et raccourcis](GUIDE.md) · [Crédits des apparences 3D](Documentation/Visages.md) · [Composants et licences](Distribution/Notices/NOTICE.md) · [Construire le programme](Distribution/README.md)
@@ -43,7 +43,7 @@ Dans PowerShell, depuis le répertoire où tu as enregistré le fichier, calcule
 Get-FileHash -LiteralPath ".\Sylve-NSI-1.0-Windows-x64.exe" -Algorithm SHA256
 ```
 
-Elle doit correspondre à l’empreinte du fichier de version, ici `8d92796bd7d9a46b10e42aa8f1967e500af4480e8b62b682be7ea29c96ffd55d`. Une concordance permet de vérifier que le fichier correspond à cette copie. L’empreinte ne remplace pas la vérification de la provenance.
+Compare le résultat au [fichier SHA-256](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/Sylve-NSI-1.0-Windows-x64.sha256). L’empreinte attendue est `8d92796bd7d9a46b10e42aa8f1967e500af4480e8b62b682be7ea29c96ffd55d`. Une concordance permet de vérifier que le fichier correspond à cette copie. L’empreinte ne remplace pas la vérification de la provenance.
 
 ## Ce que contient le projet
 
@@ -61,7 +61,7 @@ Elle doit correspondre à l’empreinte du fichier de version, ici `8d92796bd7d9
 | Installateur et index des archives | 1,18 Mo | Aucun fichier de plus |
 | **Total** | **358,25 Mo** | **962,68 Mo** |
 
-Les lignes sont arrondies. Le fichier `Contenu.json` de la version détaille les octets et les versions. `Inventaire.tsv` donne les chemins, tailles et empreintes des 5 975 fichiers extraits.
+Les lignes sont arrondies. Le [manifeste](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/Contenu.json) détaille les octets et les versions. L’[inventaire](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/Inventaire.tsv) donne les chemins, tailles et empreintes des 5 975 fichiers extraits.
 
 Le lecteur Unity 6000.3.31f1 simule un corps articulé. Le lanceur est écrit en Python avec PySide6. Un même réseau apprend à partir des tentatives de plusieurs agents. PyTorch CPU réalise le calcul, ML-Agents échange les observations et les actions localement. Passer d’une apparence à l’autre ne change aucun résultat appris.
 
