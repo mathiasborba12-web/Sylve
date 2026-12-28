@@ -1,8 +1,51 @@
-# Sylve · Apprendre à atteindre une balle
+# [Télécharger Sylve pour Windows x64 · 358,25 Mo](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/Sylve-NSI-1.0-Windows-x64.exe)
 
-Pour lancer la simulation et entraîner ton propre modèle sous Windows x64, ouvre **Releases** puis choisis **`Sylve-NSI-1.0-Windows-x64.exe`**. Ce seul fichier comprend l’application et ses dépendances. Les archives de code source sont destinées au développement.
+**962,68 Mo installés** · Prévois environ **1,5 Go libres** et de la place pour tes expériences. Le fichier contient le lanceur, la simulation Unity, huit exemples à rejouer et Python et ses dépendances, dont PyTorch CPU. Installateur non signé, à [vérifier avant ouverture](#verification).
 
-**358,25 Mo à télécharger** (358 247 936 octets) · **962,68 Mo de fichiers installés** (962 680 367 octets) · **0 octet de dépendances supplémentaires**. Prévois environ 1,5 Go disponibles pour conserver aussi le téléchargement, puis une marge pour les entraînements. L’espace occupé sur le disque dépend du système de fichiers.
+[Version 1.0 et sources séparées de Qt](https://github.com/mathiasborba12-web/Sylve/releases/tag/v1.0.0) · [Guide de prise en main](GUIDE.md)
+
+Dans Sylve, tu peux changer le coût du temps, comparer la marche et le déplacement libre sur le même trajet, puis entraîner ton propre réseau.
+
+## Installer et essayer
+
+1. Utilise un PC équipé de Windows x64 récent, avec .NET Framework 4.8 et un pilote graphique Direct3D 11 pour les vues 3D. Le paquet a été testé sur une machine Windows, avec un dossier utilisateur contenant des espaces et des accents. Aucune version macOS, Linux, mobile ou ARM native n’est fournie.
+2. Télécharge l’unique exécutable de la version. Vérifie sa provenance et sa taille. Le paquet de ce projet scolaire est sans signature de code. Si une protection refuse l’installation, conserve cette protection. Vérifie le fichier avec l’auteur ou l’enseignant.
+3. Double-clique sur le fichier puis sélectionne **Installer Sylve**. Choisis ensuite **Ouvrir Sylve** ou le raccourci **Sylve NSI** sur le Bureau. Le logiciel s’installe pour le compte courant. Les résultats restent dans le sous-dossier `Donnees`, séparé de chaque version.
+4. Dans **Observation**, choisis **Parcours 32**, puis **Ouvrir la scène**. Observe le premier essai, ferme avec **F10**, passe de **Cibles variées** à **Déplacement libre** dans **Exercice**, puis rouvre la scène. Les deux essais utilisent le même réseau et le même départ. Regarde ce qui change après la chute.
+5. Pour entraîner ton réseau, ouvre **Entraînement → De zéro**, sélectionne l’objectif, nomme ton expérience et clique sur **Lancer l’entraînement**. Garde une vitesse avec rendu pour voir les agents. Choisis **Turbo** pour supprimer l’affichage 3D et suivre les courbes. Arrête depuis le lanceur et attends la fin de la sauvegarde.
+
+[Guide et raccourcis](GUIDE.md) · [Crédits des apparences 3D](Documentation/Visages.md) · [Composants et licences](Distribution/Notices/NOTICE.md) · [Construire le programme](Distribution/README.md)
+
+![La balle orange et le personnage dans une arène de Sylve](Apercus/Costume/Libre-F4.jpg)
+
+## Tester le barème en une minute
+
+Dans **Entraînement → De zéro → Déplacement libre**, vérifie le profil **Libre · Au plus vite**. Lis les points pour un trajet de 3 m, puis règle **Temps (pt/s)** sur **0,40**. Inutile de lancer un entraînement.
+
+| Coût du temps | Arrivée en 3 s | Arrivée en 6 s |
+|---|---:|---:|
+| 0,10 pt/s | 15,70 pt | 14,40 pt |
+| 0,40 pt/s | 14,80 pt | 12,60 pt |
+
+Le tarif augmente de 0,30 point par seconde. En six secondes, cela représente 1,80 point de moins. Rétablis **0,10**. Cet aperçu ne modifie aucun réseau enregistré.
+
+Dans **Observation**, choisis **Parcours 32**. Vérifie **Cibles variées**, **Aucune variation**, **16 agents**, **F4**, **× 0,25** et **Parcours commun n° 32**. Ouvre la scène et relève le résultat du premier essai de l’arène 16. Ferme avec **F10** et change uniquement **Exercice → Déplacement libre**. Rouvre la scène sans recliquer sur le raccourci Parcours 32, qui rétablirait Cibles variées.
+
+Avec les deux règles, le modèle et la position de départ restent identiques. Les récompenses et les conditions de fin changent ensemble. Le bassin doit s’approcher à 38 cm de la cible. En libre, le contact avec le sol est permis. Refais ensuite le test sur le parcours commun n° 8, dans l’arène 8.
+
+<a id="verification"></a>
+
+## Vérifier le fichier avant de l’ouvrir
+
+Dans PowerShell, depuis le répertoire où tu as enregistré le fichier, calcule l’empreinte.
+
+```powershell
+Get-FileHash -LiteralPath ".\Sylve-NSI-1.0-Windows-x64.exe" -Algorithm SHA256
+```
+
+Elle doit correspondre à l’empreinte du fichier de version, ici `8d92796bd7d9a46b10e42aa8f1967e500af4480e8b62b682be7ea29c96ffd55d`. Une concordance permet de vérifier que le fichier correspond à cette copie. L’empreinte ne remplace pas la vérification de la provenance.
+
+## Ce que contient le projet
 
 | Composant | Dans le téléchargement | Après extraction |
 |---|---:|---:|
@@ -20,48 +63,14 @@ Pour lancer la simulation et entraîner ton propre modèle sous Windows x64, ouv
 
 Les lignes sont arrondies. Le fichier `Contenu.json` de la version détaille les octets et les versions. `Inventaire.tsv` donne les chemins, tailles et empreintes des 5 975 fichiers extraits.
 
-## Installer et essayer
-
-1. Utilise un PC équipé de Windows x64 récent, avec .NET Framework 4.8 et un pilote graphique Direct3D 11 pour les vues 3D. Le paquet a été testé sur une machine Windows, avec un dossier utilisateur contenant des espaces et des accents. Aucune version macOS, Linux, mobile ou ARM native n’est fournie.
-2. Télécharge l’unique exécutable de la version. Vérifie sa provenance et sa taille. Le paquet de ce projet scolaire est sans signature de code. Si une protection refuse l’installation, conserve cette protection. Vérifie le fichier avec l’auteur ou l’enseignant.
-3. Double-clique sur le fichier puis sélectionne **Installer Sylve**. Choisis ensuite **Ouvrir Sylve** ou le raccourci **Sylve NSI** sur le Bureau. Le logiciel s’installe pour le compte courant. Les résultats restent dans le sous-dossier `Donnees`, séparé de chaque version.
-4. Dans **Observation**, choisis **Parcours 32**, puis **Ouvrir la scène**. Observe le premier essai, ferme avec **F10**, passe de **Cibles variées** à **Déplacement libre** dans **Exercice**, puis rouvre la scène. Les deux essais utilisent le même réseau et le même départ. Regarde ce qui change après la chute.
-5. Pour entraîner ton réseau, ouvre **Entraînement → De zéro**, sélectionne l’objectif, nomme ton expérience et clique sur **Lancer l’entraînement**. Garde une vitesse avec rendu pour voir les agents. Choisis **Turbo** pour supprimer l’affichage 3D et suivre les courbes. Arrête depuis le lanceur et attends la fin de la sauvegarde.
-
-[Guide et raccourcis](GUIDE.md) · [Crédits des apparences 3D](Documentation/Visages.md) · [Composants et licences](Distribution/Notices/NOTICE.md) · [Construire le programme](Distribution/README.md)
-
-## Tester le barème en une minute
-
-Dans **Entraînement → De zéro → Déplacement libre**, vérifie le profil **Libre · Au plus vite**. Lis les points pour un trajet de 3 m, puis règle **Temps (pt/s)** sur **0,40**. Inutile de lancer un entraînement.
-
-| Coût du temps | Arrivée en 3 s | Arrivée en 6 s |
-|---|---:|---:|
-| 0,10 pt/s | 15,70 pt | 14,40 pt |
-| 0,40 pt/s | 14,80 pt | 12,60 pt |
-
-Le tarif augmente de 0,30 point par seconde. En six secondes, cela représente 1,80 point de moins. Rétablis **0,10**. Cet aperçu ne modifie aucun réseau enregistré.
-
-Dans **Observation**, choisis **Parcours 32**. Vérifie **Cibles variées**, **Aucune variation**, **16 agents**, **F4**, **× 0,25** et **Parcours commun n° 32**. Ouvre la scène et relève le résultat du premier essai de l’arène 16. Ferme avec **F10** et change uniquement **Exercice → Déplacement libre**. Rouvre la scène sans recliquer sur le raccourci Parcours 32, qui rétablirait Cibles variées.
-
-Avec les deux règles, le modèle et la position de départ restent identiques. Les récompenses et les conditions de fin changent ensemble. Le bassin doit s’approcher à 38 cm de la cible. En libre, le contact avec le sol est permis. Refais ensuite le test sur le parcours commun n° 8, dans l’arène 8.
-
-## Vérifier le fichier avant de l’ouvrir
-
-Dans PowerShell, depuis le répertoire où tu as enregistré le fichier, calcule l’empreinte.
-
-```powershell
-Get-FileHash -LiteralPath ".\Sylve-NSI-1.0-Windows-x64.exe" -Algorithm SHA256
-```
-
-Elle doit correspondre à l’empreinte du fichier de version, ici `8d92796bd7d9a46b10e42aa8f1967e500af4480e8b62b682be7ea29c96ffd55d`. Une concordance permet de vérifier que le fichier correspond à cette copie. L’empreinte ne remplace pas la vérification de la provenance.
-
-## Ce que contient le projet
-
 Le lecteur Unity 6000.3.31f1 simule un corps articulé. Le lanceur est écrit en Python avec PySide6. Un même réseau apprend à partir des tentatives de plusieurs agents. PyTorch CPU réalise le calcul, ML-Agents échange les observations et les actions localement. Passer d’une apparence à l’autre ne change aucun résultat appris.
 
 La version prête à exécuter contient Python 3.10.12 et 24 paquets dont PyTorch 2.8.0+cpu, ML-Agents Environments 1.1.0, NumPy 1.23.5 et PySide6 Essentials 6.8.3. Aucun téléchargement de Unity Hub, Blender, Python ou pilote CUDA n’est prévu pour jouer les exemples ou lancer l’entraînement sur un PC compatible. La compilation des sources est une démarche distincte.
 
-
 ## Bibliothèques et sources séparées
 
-Les fichiers de la version comprennent aussi les archives sources de Qt Base, Qt SVG et Qt for Python 6.8.3, avec Shiboken. Ces archives sont facultatives pour utiliser Sylve. Les bibliothèques Qt sont dynamiques et remplaçables. Consulte les [notices et liens des sources](Distribution/Notices/NOTICE.md), les [licences Qt](Distribution/Notices/Qt) et les [crédits des apparences](Documentation/Visages.md). Chaque composant conserve ses conditions de redistribution.
+Les fichiers de la version comprennent aussi les archives sources de Qt 6.8.3.
+
+[Qt Base](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/qtbase-everywhere-src-6.8.3.tar.xz) · [Qt SVG](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/qtsvg-everywhere-src-6.8.3.tar.xz) · [Qt for Python et Shiboken](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/pyside-setup-everywhere-src-6.8.3.tar.xz) · [Empreintes des sources](https://github.com/mathiasborba12-web/Sylve/releases/download/v1.0.0/SHA256SUMS.txt)
+
+Ces archives sont facultatives pour utiliser Sylve. Les bibliothèques Qt sont dynamiques et remplaçables. Consulte les [notices et liens des sources](Distribution/Notices/NOTICE.md), les [licences Qt](Distribution/Notices/Qt) et les [crédits des apparences](Documentation/Visages.md). Chaque composant conserve ses conditions de redistribution.
