@@ -29,6 +29,9 @@ def observer(d,fige=False):
             ecrire(d/"STOP","Fin du contrôle")
             p.wait(30)
     assert p.returncode==0,(d/"Unity.log").read_text(encoding="utf-8-sig",errors="replace")[-1500:]
+    if (d/"Tournage.txt").is_file():
+        rapport=(d/"Tournage.txt").read_text(encoding="utf-8-sig")
+        assert "liasses au centre des cibles" in rapport and "ECHEC " not in rapport
     if fige:
         data=(d/"Tournage.txt").read_text(encoding="utf-8-sig")
         tirages=list(map(int,re.search(r"Distribution • ([0-9,-]+)",data)[1].split(",")))

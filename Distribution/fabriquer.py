@@ -29,8 +29,9 @@ def composants(temp,neutre):
         if not p.is_file():continue
         rel=p.relative_to(RACINE)
         if p.suffix.lower() in ('.log','.tmp','.pdb','.mdb','.bak','.dmp','.zip') or p.name.lower() in ('desktop.ini','thumbs.db'):continue
+        if rel.as_posix().startswith("Application/Sylve_Data/ML-Agents/Timers/"):continue
         if 'StreamingAssets' in rel.parts:
-            if p.name!='Costume.bytes' and (neutre or 'DistributionLocale' not in rel.parts or p.name not in
+            if p.name not in ('Costume.bytes','Liasse.bytes') and (neutre or 'DistributionLocale' not in rel.parts or p.name not in
                ['Portrait0.bytes','Portrait1.bytes','Portrait2.bytes','Portrait3.bytes','CREDITS.md']):continue
         if any(s in ('CrashDumps','Logs','Profiling') or s.endswith('_DoNotShip') for s in rel.parts):continue
         yield p,rel.as_posix()
@@ -71,11 +72,9 @@ def emballer(temp,neutre):
     if not neutre:
         assert all('Application/Sylve_Data/StreamingAssets/DistributionLocale/Portrait%d.bytes'%i in noms for i in range(4))
     assert "Application/Sylve_Data/StreamingAssets/Costume.bytes" in noms
+    assert "Application/Sylve_Data/StreamingAssets/Liasse.bytes" in noms
     assert len(set(s.lower() for s in noms))==len(noms)
     acc=(SRC/"Accueil.md").read_text(encoding="utf-8")
-    # Accueil.md est placé à la racine du paquet sous le nom GUIDE.md.
-    acc=acc.replace("](../Documentation/", "](Documentation/").replace("](../Apercus/", "](Apercus/")
-    acc=acc.replace("](Notices/NOTICE.md)", "](Licences/NOTICE.md)")
     if neutre:
         acc=re.sub(r"Dans la barre de gauche,.+", "Dans la barre de gauche, choisis **Tête blanche** ou **Sylve végétal**. Le calcul en Turbo ignore les apparences.",acc)
         assert not any('DistributionLocale' in n or '/Costume/' in n for n in noms)

@@ -20,7 +20,7 @@ namespace Sylve.Editeur
             imp.anisoLevel=6; imp.mipmapEnabled=true;
             imp.maxTextureSize=4096;
             imp.alphaIsTransparency=false;
-            imp.wrapMode=TextureWrapMode.Repeat;
+            imp.wrapMode=assetPath.EndsWith("/Liasse.png") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
             imp.textureCompression=TextureImporterCompression.CompressedHQ;
             imp.compressionQuality=60;
             imp.mipMapsPreserveCoverage=assetPath.Contains("_Decoupe");

@@ -316,7 +316,7 @@ class Tableau:
         taux, texte, aide = frequence.bilan() if frequence else (None, "", "")
         self.avancee.setText(texte)
         self.definition.setText("" if taux is None else
-            "Bassin à 38 cm de la balle en 12 s, même au sol" if frequence.libre else
+            "Bassin à 38 cm de la liasse en 12 s, même au sol" if frequence.libre else
             "Marche à mesurer au palier suivant" if frequence.etape==0 else
             f"≥ 1 pas et 10 cm sans chute ni sortie   ·   dont {frequence.doubles} avec ≥ 2 pas")
         self.barre.setValue(round(taux or 0))

@@ -137,7 +137,7 @@ def profils():
     yield dict(nom="Valeurs par défaut", poids=dict(DEFAUTS), chemin="")
     yield dict(nom="Exemple · Appuis stables", poids={**DEFAUTS, "equilibre":1.30, "glissement":.90}, chemin="appuis")
     yield dict(nom="Exemple · Effort modéré", poids={**DEFAUTS, "effort":.25}, chemin="effort")
-    yield dict(nom="Marche vers la balle", poids=dict(MARCHE), chemin="marche")
+    yield dict(nom="Marche vers la liasse", poids=dict(MARCHE), chemin="marche")
     yield dict(nom="Libre · Au plus vite", poids=dict(COURSE), chemin="libre", regles=LIBRE)
     for f in sorted(PROFILS.glob("*.json"), reverse=True):
         info = charger(f)
@@ -193,11 +193,11 @@ class Experience:
         self.retablir = bouton("Réinitialiser", self.defauts, "petit")
         self.marche = bouton("Marche", lambda: self.utiliser(MARCHE), "choix")
         self.libre = bouton("Déplacement libre", self.preparer_libre, "choix")
-        self.libre.setToolTip("Aller le plus vite possible vers la balle. Rester au sol est autorisé.")
+        self.libre.setToolTip("Aller le plus vite possible vers la liasse. Rester au sol est autorisé.")
         for b in (self.marche, self.libre):
             b.setCheckable(True)
         self.marche.setChecked(True)
-        self.marche.setToolTip("Appliquer le profil Marche vers la balle aux neuf curseurs.")
+        self.marche.setToolTip("Appliquer le profil Marche vers la liasse aux neuf curseurs.")
         self.sauver = bouton("Enregistrer un profil", self.sauver_profil, "petit")
         self.sauver.setToolTip("Sauvegarder les coefficients sous un nouveau nom")
         colonnes = QGridLayout()
@@ -206,8 +206,8 @@ class Experience:
         gauche.addLayout(ligne(lib("Objectif", "fort"), self.marche, self.libre, None, self.retablir, espace=5))
         gauche.addLayout(ligne(lib("Profil", "petit"), (self.profil, 1), self.sauver))
         self.consigne, aide = bloc("nuance", 13, 5)
-        aide.addWidget(lib("Atteindre la balle le plus vite possible", "fort", True))
-        aide.addWidget(lib("Le bassin a 12 s pour entrer à moins de 38 cm de la balle. Aucun pas imposé. "
+        aide.addWidget(lib("Atteindre la liasse le plus vite possible", "fort", True))
+        aide.addWidget(lib("Le bassin a 12 s pour entrer à moins de 38 cm de la liasse. Aucun pas imposé. "
                            "Les mains, les genoux et le torse peuvent toucher le sol.", "doux", True))
         gauche.addWidget(self.consigne)
         self.consigne.hide()
@@ -345,7 +345,7 @@ class Experience:
         textes = {
             "progression": ("Progression", "Chaque mètre gagné rapporte des points. Reculer retire le même gain."),
             "velocite": ("Vélocité", "À l’arrivée, multiplie la vitesse moyenne vers la cible en m/s par ce coefficient."),
-            "reussite": ("Balle atteinte", "Bonus unique dès que le bassin entre dans le cercle de la balle."),
+            "reussite": ("Liasse atteinte", "Bonus unique dès que le bassin entre dans le cercle de la liasse."),
             "chute": ("Sortie du cercle", "Sortir de l’arène annule l’avance positive et coûte ces points. Tomber est permis."),
             "temps": ("Temps (pt/s)", "Chaque seconde simulée coûte ce nombre de points.")
         }
@@ -406,7 +406,7 @@ class Experience:
                 champ.setText(f"En {secondes} s   ·   {fmt(gain)} pts")
         else:
             self.curseurs["velocite"].aide.setText(
-                "Ancien calcul de vitesse vers la balle, plafonné à 1,5 m/s." if version < 3 else COEFFICIENTS[2][-1])
+                "Ancien calcul de vitesse vers la liasse, plafonné à 1,5 m/s." if version < 3 else COEFFICIENTS[2][-1])
         etat, n, conseil, aide = diagnostic(p, version)
         titre = etat if n is None else f"Barème  ·  {etat}   {n}/4"
         couleur = "#126f58" if n==4 else "#bc7929" if n==3 else "#b74b36"
@@ -417,7 +417,7 @@ class Experience:
         note = ("La marche sera mesurée au prochain palier." if frequence.etape==0
                 else "Au moins un pas et 10 cm validés, sans chute ni sortie.")
         if self.regles==LIBRE:
-            note = "Bassin à 38 cm de la balle en 12 s, même au sol."
+            note = "Bassin à 38 cm de la liasse en 12 s, même au sol."
         self.indicateur(titre, note, taux, "#126f58" if taux else "#bc7929", aide)
 
     def sauver_profil(self):
@@ -484,7 +484,7 @@ class Experience:
             return
         self.changer_mode(2)
         self.origine.setCurrentIndex(self.point_teste())
-        self.nom.setText("Vers la balle")
+        self.nom.setText("Vers la liasse")
         self.utiliser(MARCHE)
         self.vue.arenes.setCurrentIndex(self.vue.arenes.findData(MAX_ARENES))
         self.vue.vitesse.setCurrentIndex(self.vue.vitesse.findData(0))
@@ -538,7 +538,7 @@ class Experience:
         bloque = self.mode == 1 or self.actif
         libre = self.regles==LIBRE
         if libre:
-            self.info.setText(("Le cerveau part de zéro. La balle change de place à chaque essai.",
+            self.info.setText(("Le cerveau part de zéro. La liasse change de place à chaque essai.",
                                "Déplacement libre. La reprise conserve les réglages de la sauvegarde.",
                                "Le cerveau choisi rejoint les cibles variées sans contrainte de posture.")[self.mode])
         elif not self.graine_essai:
@@ -557,7 +557,7 @@ class Experience:
             c.bloquer(bloque or (libre and c.cle in SANS_POSTURE))
         self.libre.setDisabled(self.actif or (self.mode==1 and (libre or not source)))
         self.libre.setToolTip("Préparer une branche libre depuis cette sauvegarde, sans toucher à l’original."
-                              if self.mode==1 and not libre else "Atteindre la balle le plus vite possible, y compris au sol.")
+                              if self.mode==1 and not libre else "Atteindre la liasse le plus vite possible, y compris au sol.")
         self.profil.setDisabled(bloque)
         self.marche.setDisabled(bloque)
         self.retablir.setDisabled(bloque)

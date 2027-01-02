@@ -53,7 +53,7 @@ def exporter(cible,accueil):
             data=f.read_bytes()
             if nom.endswith("Art/Sylve.fbx"):data=portable_fbx(data)
             ajouter(nom,data)
-    for nom in ["Atelier/Textures/Peau_Rugosite.png","Atelier/Textures/Couronne_Rugosite.png",
+    for nom in ["Atelier/Outils/liasse.py","Atelier/Textures/Peau_Rugosite.png","Atelier/Textures/Couronne_Rugosite.png",
                 "Entrainement/requirements.txt","Entrainement/versions.txt","Tests/Passation.py","Tests/Deplacement.py",
                 "Ouvrir Unity.cmd","Recompiler.cmd"]:
         ajouter(nom,(RACINE/nom).read_bytes())

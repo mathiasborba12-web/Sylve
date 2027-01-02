@@ -61,17 +61,17 @@ namespace Sylve
                 int trouves=0,silhouettes=0;
                 foreach(var a in jeu.arenes)
                 {
-                    var v=c.cam.WorldToViewportPoint(a.cible.position+Vector3.up*.63f);
+                    var v=c.cam.WorldToViewportPoint(a.liasse.position);
                     float u=.5f+(v.x-.5f)*c.Colonnes/c.Lignes;
                     int x=(int)((a.etage%c.Colonnes+u)*m.width/c.Colonnes);
                     int y=(int)((c.Lignes-1-a.etage/c.Colonnes+v.y)*m.height/c.Lignes);
-                    bool orange=false;
+                    bool papier=false;
                     for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)
                     {
                         var px=m.GetPixel(x+i,y+j);
-                        orange|=px.r>.65f&&px.r>1.22f*px.g&&px.g>1.35f*px.b;
+                        papier|=px.g>.22f&&px.g>px.r*1.14f&&px.g>px.b*1.04f;
                     }
-                    if(orange)trouves++;
+                    if(papier)trouves++;
                     v=c.cam.WorldToViewportPoint(a.corps.thorax.T.position);
                     u=.5f+(v.x-.5f)*c.Colonnes/c.Lignes;
                     x=(int)((a.etage%c.Colonnes+u)*m.width/c.Colonnes);
@@ -84,7 +84,7 @@ namespace Sylve
                     }
                     if(mousse)silhouettes++;
                 }
-                Test(trouves>=jeu.arenes.Length*.8f,$"{trouves}/{jeu.arenes.Length} cibles orangées détectées dans leur case sur {nom}");
+                Test(trouves>=jeu.arenes.Length*.8f,$"{trouves}/{jeu.arenes.Length} liasses détectées dans leur case sur {nom}");
                 Test(silhouettes>=jeu.arenes.Length*.85f,$"{silhouettes}/{jeu.arenes.Length} silhouettes détectées à la position du corps sur {nom}");
             }
             File.WriteAllBytes(Fichier(nom+".png"),m.EncodeToPNG());
@@ -206,6 +206,22 @@ namespace Sylve
                 yield return Capturer("Profil-"+sujets[j].portrait);
             }
         }
+        void VerifierLiasses()
+        {
+            var reference=jeu.arenes[0].liasse.GetComponent<MeshFilter>().sharedMesh;
+            bool ok=reference && reference.vertexCount>0;
+            foreach(var a in jeu.arenes)
+            {
+                var t=a.liasse;
+                ok &= t && t.parent==a.cible && t.name==Liasse.Nom && t.gameObject.activeSelf &&
+                    t.GetComponent<MeshRenderer>().enabled &&
+                    t.GetComponent<MeshFilter>().sharedMesh==reference &&
+                    a.cible.GetComponentInChildren<Collider>(true)==null &&
+                    a.cible.GetComponentInChildren<Rigidbody>(true)==null &&
+                    (t.position-a.parcours.cible-Vector3.up*Liasse.Hauteur).sqrMagnitude<.000001f;
+            }
+            Test(ok,$"{jeu.arenes.Length} liasses au centre des cibles • maillage partagé, sans collision");
+        }
         IEnumerator Start()
         {
             c=jeu.cadrage;
@@ -221,6 +237,7 @@ namespace Sylve
                 Ligne("Rendu hors écran de chaque image, sans présentation ni interface.");
             }
             else Ligne("Rendu dans la fenêtre du lecteur.");
+            VerifierLiasses();
             if(cible && jeu.options.parcoursFixe>0)
             {
                 var distribution=Array.ConvertAll(jeu.arenes,a=>a.peau.portrait);
@@ -242,6 +259,7 @@ namespace Sylve
                     Ligne(FormattableString.Invariant($"Photo {n} • arène {a.indice+1} • épisode {a.episode} • {r.Temps:F2} s • distance {r.Distance:F3} m • sol {r.TempsCorps:F2} s • avancée au sol {r.AvanceAuSol:F3} m"));
                     yield return Capturer("Prise-"+n);
                 }
+                VerifierLiasses();
                 Test(Array.TrueForAll(jeu.arenes,a=>a.peau.portrait==distribution[a.indice]),"Apparence stable pendant les épisodes");
                 File.WriteAllText(Fichier("Tournage.txt"),texte.ToString());
                 jeu.Fermer(echecs>0?3:0);
@@ -265,7 +283,7 @@ namespace Sylve
             foreach(var a in jeu.arenes)
             {
                 recouvre&=(a.peau.Pivot("Tete").position-a.corps.tete.T.position).magnitude<.001f;
-                cibles&=a.cible&&a.cible.gameObject.activeInHierarchy;
+                cibles&=a.cible&&a.cible.gameObject.activeInHierarchy&&a.liasse.gameObject.activeInHierarchy;
                 tous&=a.peau.epiderme.enabled&&a.peau.masque.enabled&&a.regles!=null;
                 sols&=Corps.Distance(a.cible.position,a.repere.position)<5;
                 var monde=a.repere.gameObject.scene.GetPhysicsScene();

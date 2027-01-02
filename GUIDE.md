@@ -2,6 +2,8 @@
 
 Ouvre **Sylve NSI** sur le Bureau. Le lanceur permet de revoir des exemples ou de lancer une expérience personnelle. Le programme utilise ton processeur. Il fonctionne sans inscription.
 
+La cible est une liasse de billets verts cerclée d’un ruban doré. Le cercle au sol indique le point à rejoindre. La distance est mesurée horizontalement entre le bassin et le centre du cercle. La liasse ne bloque aucun mouvement.
+
 ## Comparer deux règles sur le même départ
 
 Dans la barre de gauche, choisis **4 visages · 25 %**, **Tête blanche** ou **Sylve végétal**. Un nouveau tirage a lieu au lancement pour chaque agent. Le visage reste fixe entre les épisodes d’une même session. Le calcul en Turbo ignore les apparences. [Crédits des modèles 3D](Documentation/Visages.md)
@@ -16,7 +18,7 @@ Pour tester un coefficient sans attendre, ouvre **Entraînement → De zéro →
 
 ## Lancer un premier entraînement
 
-1. Choisis **Entraînement → De zéro**. Sélectionne **Déplacement libre** pour viser la balle sans imposer de posture ou la marche pour exiger des pas validés. Un modèle à zéro ne sait pas encore se déplacer.
+1. Choisis **Entraînement → De zéro**. Sélectionne **Déplacement libre** pour viser la liasse sans imposer de posture ou la marche pour exiger des pas validés. Un modèle à zéro ne sait pas encore se déplacer.
 2. Donne un nom à ton expérience. Commence avec un petit groupe, par exemple huit agents, puis augmente le nombre si ton ordinateur le permet. Pour filmer, choisis une vitesse avec rendu. **Turbo** accélère le calcul sans afficher Unity. Le lanceur garde les courbes.
 3. Lance l’entraînement. Les coefficients sont fixés pour toute la séance. Utilise l’arrêt du lanceur et attends la fin de la sauvegarde. **Reprendre** conserve les coefficients. **Créer une branche** permet de les modifier sans écrire dans l’expérience d’origine.
 4. Dans **Courbes**, regarde la fréquence des réussites, le temps au sol, les points et la vitesse. Les points ne sont comparables que pour des barèmes identiques. Pour départager deux modèles, utilise les mêmes conditions dans **Comparaison**.

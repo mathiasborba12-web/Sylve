@@ -43,8 +43,8 @@ def repartition(n):
 COEFFICIENTS = (
     ("equilibre", "Équilibre", 1., 3., "Renforce la stabilité et pénalise les postures penchées."),
     ("progression", "Progression", 3., 9., "Valorise chaque mètre gagné vers la cible avec des pas."),
-    ("velocite", "Vélocité", .50, 3., "Valorise une allure proche de 0,65 m/s en direction de la balle."),
-    ("face", "Face à la cible", 1., 3., "Récompense le pivot du bassin puis les pas dans l’axe de la balle."),
+    ("velocite", "Vélocité", .50, 3., "Valorise une allure proche de 0,65 m/s en direction de la liasse."),
+    ("face", "Face à la cible", 1., 3., "Récompense le pivot du bassin puis les pas dans l’axe de la liasse."),
     ("reussite", "Réussite", 6., 18., "Augmente le bonus lorsque l’objectif du palier est atteint."),
     ("chute", "Chute ou sortie", 2., 8., "Retire plus de points à la chute ou à la sortie du cercle."),
     ("glissement", "Glissement", .45, 2., "Pénalise davantage le dérapage des pieds en appui."),

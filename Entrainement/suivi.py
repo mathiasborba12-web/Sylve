@@ -23,7 +23,7 @@ MESURES = (
     ("pivot", "Pivot vers la cible", "°", "Meilleure correction de cap du bassin en appui, en moyenne par épisode de marche. Même un pivot suivi d’une chute est mesuré. Une cible déjà en face laisse peu d’angle à corriger."),
     ("face", "Face à la cible", "pts", "Points conservés pour le pivot et la marche de face, en moyenne par épisode de marche. Une chute annule le trajet et laisse au plus 15 % du pivot confirmé."),
     ("approche", "Vitesse d’approche", "m/s", "Distance nette gagnée par le bassin divisée par le temps simulé, tous essais compris. Le recul donne une vitesse négative."),
-    ("arrivee", "Temps d’arrivée", "s", "Durée moyenne des essais réussis vers la balle. La courbe reste vide tant qu’aucune cible n’a été atteinte."),
+    ("arrivee", "Temps d’arrivée", "s", "Durée moyenne des essais réussis vers la liasse. La courbe reste vide tant qu’aucune cible n’a été atteinte."),
     ("corps", "Corps au sol", "s", "Durée moyenne avec au moins une partie du corps autre qu’un pied au contact du sol. Les contacts simultanés ne comptent qu’une fois."),
     ("avance_sol", "Avancée au sol", "m", "Rapprochement net du bassin pendant les contacts hors pieds, par épisode. Un choc ou une glissade comptent aussi. Vérifie le mouvement dans Observation."),
 )

@@ -165,7 +165,7 @@ namespace Sylve
                 {
                     Liste(0,"Progression",b.progression*w.progression);
                     Liste(1,"Vitesse à l’arrivée",b.velocite*w.velocite);
-                    Liste(2,"Balle atteinte",b.reussite*w.reussite);
+                    Liste(2,"Liasse atteinte",b.reussite*w.reussite);
                     Liste(3,"Sortie du cercle",-b.chute*w.chute);
                     Liste(4,"Temps",-b.temps*w.temps);
                     Texte(w.temps.ToString("0.00",fr)+" pt/s",137,Haut(4)+1,105,15,doux);

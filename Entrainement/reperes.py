@@ -22,7 +22,7 @@ def diagnostic_libre(p):
         return points_arrivee(t, p)
     tests = [
         (p["progression"]>0, "Le rapprochement n’apporte aucun signal avant l’arrivée."),
-        (p["reussite"]>0, "Ajoute un bonus pour distinguer l’arrivée d’un arrêt près de la balle."),
+        (p["reussite"]>0, "Ajoute un bonus pour distinguer l’arrivée d’un arrêt près de la liasse."),
         (arrivee(3)>arrivee(6), "Active Vélocité ou Temps pour récompenser une arrivée plus rapide."),
         (p["chute"]>=12*p["temps"], "Une sortie rapide peut coûter moins que l’attente. Augmente le coût de sortie."),
     ]
@@ -111,12 +111,12 @@ class Frequence:
             return None, ("En attente des premiers essais libres" if self.libre else "En attente des premiers épisodes du palier"), ""
         ok = sum(map(bool,liste[-n:]))
         taux = 100*ok/n
-        nom = "Équilibre réussi" if self.etape == 0 else "Avancée vers la balle"
+        nom = "Équilibre réussi" if self.etape == 0 else "Avancée vers la liasse"
         aide = ("Pendant l’équilibre, seule la stabilité est évaluée. La marche sera mesurée au palier suivant."
                 if self.etape == 0 else "Au moins un pas et 10 cm de rapprochement validés en fin d’épisode, sans chute ni sortie.")
         if self.libre:
             nom = "Cibles atteintes"
-            aide = "Le bassin est entré à 38 cm de la balle avant la fin des 12 s. Aucun pas ni appui imposé."
+            aide = "Le bassin est entré à 38 cm de la liasse avant la fin des 12 s. Aucun pas ni appui imposé."
         texte = f"{nom}  ·  {taux:.0f} %  ({ok}/{n})"
         if len(liste)==200:
             variation = ok-sum(map(bool,liste[:100]))

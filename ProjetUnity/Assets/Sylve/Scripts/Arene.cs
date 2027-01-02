@@ -9,6 +9,7 @@ namespace Sylve
         public readonly int indice,etage;
         readonly GameObject visuel;
         public readonly Transform repere, cible;
+        public readonly Transform liasse;
         public readonly Corps corps;
         public readonly Peau peau;
         public readonly Apprenant agent;
@@ -37,6 +38,7 @@ namespace Sylve
                 visuel.transform.SetParent(repere,false);
                 var piste=Object.Instantiate(jeu.palette.plateforme,visuel.transform,false);
                 cible=Object.Instantiate(jeu.palette.cible,visuel.transform,false).transform;
+                liasse=Liasse.Installer(cible,jeu.palette.ivoire);
                 peau=new Peau(jeu.palette,visuel.transform);
                 foreach(var t in visuel.GetComponentsInChildren<Transform>(true))
                     t.gameObject.layer=Cadrage.Couche(etage);
@@ -127,7 +129,11 @@ namespace Sylve
             // Le rendu seul s'endort. Le squelette physique et l'agent restent actifs.
             if(!visuel)return;
             if(visuel.activeSelf!=visible)visuel.SetActive(visible);
-            if(visible && !fermee && regles!=null)peau.Suivre(corps,jeu.cadrage.Ensemble?jeu.cadrage.survol:null);
+            if(visible && !fermee && regles!=null)
+            {
+                liasse.rotation=jeu.cadrage.orientationLiasse;
+                peau.Suivre(corps,jeu.cadrage.Ensemble?jeu.cadrage.survol:null);
+            }
         }
     }
 }

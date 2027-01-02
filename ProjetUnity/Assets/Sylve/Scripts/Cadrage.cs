@@ -12,6 +12,7 @@ namespace Sylve
         public readonly MaillagesAeriens survol=new MaillagesAeriens();
         public static readonly string[] Noms={"","Anneau","Panoramique","Appuis","Trois quarts","Libre","","Tous les étages"};
         public int plan {get;private set;}
+        public Quaternion orientationLiasse {get;private set;}=Quaternion.identity;
         public bool Ensemble => plan==7;
         public int Colonnes => jeu.Groupe.etages==4?2:jeu.Groupe.etages;
         public int Lignes => jeu.Groupe.etages==4?2:1;
@@ -270,6 +271,7 @@ namespace Sylve
             optique.distance=Vector3.Distance(p,vise);
             optique.ouverture=profondeur?ouverture:0;
             coupe=false;
+            orientationLiasse=Liasse.Orientation(cam.transform);
         }
 
         // Une seule caméra auxiliaire réutilisée par étage. Les vignettes se
@@ -314,7 +316,7 @@ namespace Sylve
                 vignette.aspect=(float)l/h;
                 vignette.transform.SetPositionAndRotation(cam.transform.position,cam.transform.rotation);
                 // Dessiner la forêt et les pistes fixes avec anticrénelage uniquement
-                // en cas de nouveau cadrage. Les agents et les balles restent en direct.
+                // en cas de nouveau cadrage. Les agents et les liasses restent en direct.
                 if(focaleFond!=cam.fieldOfView||verticalFond!=zenith||!clairieres[0].IsCreated())
                 {
                     var fixe=RenderTexture.GetTemporary(l,h,24,RenderTextureFormat.ARGBHalf,

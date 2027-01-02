@@ -24,7 +24,7 @@ MonoBehaviour:
   ivoire: {fileID: 2100000, guid: e2aaa52c5f0308748b653e9de6f2c7c6, type: 2}
   sapin: {fileID: 2100000, guid: 97229dbc66fe4a548998954d14fc4ab5, type: 2}
   laiton: {fileID: 2100000, guid: 2178c9bdd4389fc4caa4df26439e5cb7, type: 2}
-  orbe: {fileID: 2100000, guid: 9d72a6708a68eee4f99c70a8cdea279b, type: 2}
+  orbe: {fileID: 2100000, guid: 003d5582a0d04ae4b5051b19cb3070ab, type: 2}
   halo: {fileID: 2100000, guid: 0ee84631eeb53ad4192117e55d448017, type: 2}
   ombre: {fileID: 2100000, guid: 4f4c80c7bd81d6343bc4108ebddf02a5, type: 2}
   ciel: {fileID: 2100000, guid: 09c97eb4bc21da44191d9aa31ab1fc1d, type: 2}

@@ -47,7 +47,7 @@ namespace Sylve.Editeur
                         float angle=Vector3.Angle(p.face*Vector3.forward,p.cible-p.depart);
                         Test(p.numero==(i-1)*Options.MaxArenes+a && p.niveau==niveau,"identifiant du parcours");
                         Test(r<=4.4001f && debut<=3.8501f && Mathf.Abs(cible.y)<1e-5f,"sortie du disque");
-                        Test(d>=1.0499f && d<=6.1001f,"balle trop près ou trop loin");
+                        Test(d>=1.0499f && d<=6.1001f,"liasse trop près ou trop loin");
                         if(niveau==1)Test(d<=1.7001f && angle<=18.001f,"premiers pas hors cône");
                         if(niveau==2)Test(d>=2.0499f,"cible finale trop proche");
                         Test((p.cible-precedent).sqrMagnitude>1e-10f,"position identique au tirage précédent");
@@ -79,9 +79,9 @@ namespace Sylve.Editeur
                         }
                         if(DansImage(p.depart)&&DansImage(p.depart+Vector3.up*1.83f)
                             &&DansImage(p.cible)&&DansImage(p.cible+Vector3.up*.83f))cadres++;
-                        var balle=camera.WorldToViewportPoint(p.cible+Vector3.up*.63f);
-                        clarté=Mathf.Min(clarté,Mathf.Min(balle.x,1-balle.x));
-                        if(balle.x>.2365f && balle.x<.7635f)visibles++;
+                        var paquet=camera.WorldToViewportPoint(p.cible+Vector3.up*Liasse.Hauteur);
+                        clarté=Mathf.Min(clarté,Mathf.Min(paquet.x,1-paquet.x));
+                        if(paquet.x>.2365f && paquet.x<.7635f)visibles++;
                     }
                     Test(quarts.All(x=>x>60),"une arène ne couvre pas les quatre quadrants");
                 }
@@ -92,7 +92,7 @@ namespace Sylve.Editeur
                 note.AppendLine($"{Regles.Titres[niveau]} • {total} tirages • cibles jusqu’à {cibleMax:F3} m du centre • départs jusqu’à {departMax:F3} m");
                 note.AppendLine($"Distances {min:F3}–{max:F3} m • angle relatif maximal {capMax:F2}° • moyenne du rayon² normalisé {moyenne:F4}");
                 note.AppendLine("8 secteurs = "+string.Join(" ",secteurs)+" • 4 bandes de même aire = "+string.Join(" ",bandes));
-                note.AppendLine($"F4 au départ • corps et cible dans le cadre {cadres}/{total} • centre de balle entre les panneaux {visibles}/{total} • marge x minimale {clarté:F3}");
+                note.AppendLine($"F4 au départ • corps et cible dans le cadre {cadres}/{total} • centre de la liasse entre les panneaux {visibles}/{total} • marge x minimale {clarté:F3}");
                 Debug.Log("SYLVE | "+note.ToString().Trim().Split('\n').Last());
                 Test(cadres==total,"cadrage initial incomplet en F4");
             }
